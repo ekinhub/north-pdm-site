@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORTH PdM — On-Premises Deterministik Kestirimci Bakım &amp; TPM</title>
+  <style>
+    :root {
+      --bg: #090e1a;
+      --surface: #111a2e;
+      --elevated: #17233d;
+      --border: #253659;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: 0.4px; }
+    .brand span { color: var(--cyan); }
+    nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-lang, .btn-link {
+      background: var(--elevated); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-lang.active { border-color: var(--cyan); color: var(--cyan); }
+    .hero { padding: 40px 0 28px; }
+    .pill {
+      display: inline-block; background: rgba(34, 211, 238, 0.12); color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 999px;
+      padding: 4px 12px; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .section-title { margin: 40px 0 12px; font-size: 20px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="tr"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    body:not(.en) span[data-lang="tr"], body:not(.en) a[data-lang="tr"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="96" fill="#0E172B" stroke="#1E3A5F" stroke-width="12"/>
+          <circle cx="256" cy="256" r="176" fill="none" stroke="#1E3A5F" stroke-width="10"/>
+          <path d="M256 76 L316 256 L256 218 L196 256 Z" fill="#22D3EE"/>
+          <path d="M256 436 L296 296 L256 322 L216 296 Z" fill="#475569"/>
+          <polyline points="88,332 152,332 184,274 224,382 268,248 308,354 342,332 424,332" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>NORTH <span>PdM</span></div>
+      </div>
+      <nav>
+        <button id="btn-tr" class="btn-lang active" type="button" onclick="setLang('tr')">TR</button>
+        <button id="btn-en" class="btn-lang" type="button" onclick="setLang('en')">EN</button>
+        <a class="btn-link" href="privacy-policy.html">
+          <span data-lang="tr">Gizlilik Politikası</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">%100 On-Premises · Read-Only OT (write_ops = 0) · Deterministik</div>
+      <h1 data-lang="tr">Endüstriyel Kestirimci Bakım (PdM) ve TPM Platformu</h1>
+      <h1 data-lang="en">Industrial Predictive Maintenance (PdM) &amp; TPM Platform</h1>
+      <p class="lead" data-lang="tr">
+        NORTH PdM; bulut veya dış yapay zekâ çağrısı olmadan, cihaz içinde veya fabrikanızın kendi on-premises sunucusunda çalışan yalın ve deterministik bir güvenilirlik mühendisliği platformudur.
+      </p>
+      <p class="lead" data-lang="en">
+        NORTH PdM is a deterministic reliability engineering platform that runs standalone on-device or on your own factory on-premises server with zero external cloud or LLM dependencies.
+      </p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-lang="tr">Salt-Okunur OT Güvenliği</h3>
+        <h3 data-lang="en">Read-Only OT Security</h3>
+        <p data-lang="tr">OPC-UA (IEC 62541), Modbus TCP, MQTT ve MTConnect sürücüleri kod seviyesinde salt-okunurdur (write_ops = 0). Üretim PLC'lerine asla yazma komutu göndermez.</p>
+        <p data-lang="en">OPC-UA (IEC 62541), Modbus TCP, MQTT, and MTConnect drivers enforce strict read-only access (write_ops = 0), never writing to production PLCs.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="tr">Gerçek Fizik &amp; Güvenilirlik Motoru</h3>
+        <h3 data-lang="en">Physics-Based Reliability Engine</h3>
+        <p data-lang="tr">ISO 281 yük üssü, ekipmana özgü Arrhenius termal yarılanma, ISO 20816-3 titreşim limitleri, OLS P-F trendi ve FMEA (S×O×D) risk analizi.</p>
+        <p data-lang="en">ISO 281 load-exponent Weibull RUL, equipment-specific Arrhenius thermal halving, ISO 20816-3 vibration zones, OLS P-F projection, and FMEA (S×O×D).</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="tr">Saha Modu &amp; Yönetim Modu</h3>
+        <h3 data-lang="en">Field Mode &amp; Management Mode</h3>
+        <p data-lang="tr">10 istasyonlu referans montaj hattı akışı, Andon, LOTO güvenlik kilidi, Yamazumi/LBE analizi, Faz-0 Yatırım Kapısı ve CMMS/ERP iş emri entegrasyonu.</p>
+        <p data-lang="en">10-station reference assembly line flow, Andon, LOTO safety interlocks, Yamazumi/LBE balancing, Phase-0 feasibility gate, and CMMS/ERP work-order bridge.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-lang="tr">Sentetik Referans Hat Profilleri</h2>
+    <h2 class="section-title" data-lang="en">Synthetic Reference Line Profiles</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Kombi Montaj &amp; Son Test Hattı</h3>
+        <p data-lang="tr">10 istasyonlu yoğuşmalı kombi montaj, sızdırmazlık, HiPot ve yanma test hattı simülasyonu.</p>
+        <p data-lang="en">10-station boiler assembly, leak test, HiPot, and combustion end-of-line simulation.</p>
+      </div>
+      <div class="card">
+        <h3>Madeni Yağ Harmanlama &amp; Dolum</h3>
+        <p data-lang="tr">Harmanlama reaktörü, pompa, ısı eşanjörü ve dolum hattı kestirimci bakım profili.</p>
+        <p data-lang="en">Blending reactor, transfer pump, heat exchanger, and filling line PdM profile.</p>
+      </div>
+      <div class="card">
+        <h3>Endüstriyel Makine İmalat Hattı</h3>
+        <p data-lang="tr">CNC işleme merkezi, dinamik balans ve proses makinesi titreşim izleme profili.</p>
+        <p data-lang="en">CNC machining center, dynamic balancing, and process equipment vibration profile.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div>NORTH PdM · On-Premises Deterministic PdM &amp; TPM</div>
+      <div>
+        <span data-lang="tr">Sıfır kişisel veri · Sıfır takipçi · Sentetik referans verisi</span>
+        <span data-lang="en">Zero personal data · Zero trackers · Synthetic reference data</span>
+        · <a href="privacy-policy.html">privacy-policy.html</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('en');
+        document.getElementById('btn-en').classList.add('active');
+        document.getElementById('btn-tr').classList.remove('active');
+      } else {
+        document.body.classList.remove('en');
+        document.getElementById('btn-tr').classList.add('active');
+        document.getElementById('btn-en').classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
